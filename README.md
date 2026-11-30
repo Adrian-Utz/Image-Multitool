@@ -2,11 +2,13 @@
 
 A comprehensive file management and processing application with a modern, responsive GUI. Convert images, rename files using Excel data, search and copy files, download images from URLs, compare folders, and more—all with real-time progress tracking and background threading.
 
-**Version:** 1.3.6  
-**Last Updated:** 11/17/2026  
+**Version:** 1.3.7  
+**Last Updated:** 11/30/2026  
 **Status:** ✓ Production Ready
 
 ## Features
+
+For test setup and commands, see [Testing](TESTING.md).
 
 ### Core Tools
 - **Count Files by Extension** — Analyze file distribution in a folder with optional subfolder traversal.
@@ -20,6 +22,7 @@ A comprehensive file management and processing application with a modern, respon
 - **Excel Image Downloader** — Download images from URLs listed in an Excel file with multi-threaded support.
 - **Folder Comparison** — Compare two folders and find files that differ, with optional extension-ignore mode.
 - **File Backup** — Backup your files from multiple folder locations all at once.
+- **File Organization** — Move files into category and extension folders, optionally including subfolders.
 
 ### Advanced Features
 - ✓ **Background Threading** — All tools run asynchronously; UI stays responsive during long operations
@@ -156,6 +159,7 @@ pip install pyinstaller
 │  • Image Downloader     │  Active Tasks Queue              │
 │  • Folder Compare       │  ├─ Running tasks                │
 │  • Backup Files         │  └─ Pending tasks                │
+│  • Organize Files       │                                  │
 │                         │                                  │
 │  [Workflows]            │                                  │
 │  [Options]              │                                  │
@@ -229,12 +233,11 @@ With a base image selected, you may also enable visual similarity grading. OpenC
 
 BRISQUE is optional. To enable it, supply compatible OpenCV BRISQUE model and range YAML files when prompted; these files are not included. Without them the grade uses sharpness and exposure only. Scores and grades are heuristics, not guarantees of visual or professional quality. OpenCV reads color images with transparency discarded; animated and multi-page files are graded using their first decoded frame.
 
-### Creating a Saved Workflow
+### Creating a Workflow
 1. Click **Workflows**, enter a name, and choose **Add** to configure tasks.
 2. Select a task to edit or remove it, or use **Move up** and **Move down** to change the order.
 3. Choose **Save** to store the JSON file in your application data folder. Saved workflows appear in the list on the left. Select one and choose **Open Selected** to edit it or **Queue Selected** to add its saved contents to the queue. Use **Refresh** to find files added outside the application.
 4. Use **Import...** to open a workflow from another location, **Duplicate** to save a separate copy, or **Delete** to delete the currently open saved file.
-
 5. Choose **Add to Queue** to append the current editor tasks after any already pending tasks. This uses the current settings, including unsaved edits, without changing the saved file. **Queue Selected** instead uses the selected saved file and leaves the editor unchanged.
 6. If auto-start is enabled, the queue starts automatically. Otherwise, use **Start Queue** when the queue is idle; a queue already running will continue processing its pending tasks.
 
@@ -336,6 +339,7 @@ Image-Multitool/
 │       │   │   └── search_files.py
 │       │   ├── folders/
 │       │   │   ├── __init__.py
+│       │   │   ├── file_organization.py
 │       │   │   └── folder_compare.py
 │       │   ├── images/
 │       │   │   ├── __init__.py

@@ -148,7 +148,7 @@ class WorkflowEditor:
             try:
                 name = load_workflow(path)["name"]
                 label = f"{name} ({filename})"
-            except (OSError, UnicodeError, ValueError) as exc:
+            except (OSError, ValueError) as exc:
                 label = f"{filename} [Invalid or unreadable: {' '.join(str(exc).splitlines())}]"
             items.append((label, path))
         items.sort(key=lambda item: item[0].casefold())
@@ -175,7 +175,7 @@ class WorkflowEditor:
             return
         try:
             document = load_workflow(path)
-        except (OSError, UnicodeError, ValueError) as exc:
+        except (OSError, ValueError) as exc:
             messagebox.showerror("Cannot open workflow", str(exc), parent=self.window)
             return
         self._set_workflow(document, path if _is_managed_workflow(path) else None)
@@ -187,7 +187,7 @@ class WorkflowEditor:
             return
         try:
             document = load_workflow(path)
-        except (OSError, UnicodeError, ValueError) as exc:
+        except (OSError, ValueError) as exc:
             messagebox.showerror("Cannot add workflow", str(exc), parent=self.window)
             return
         self._queue_workflow(document)
@@ -204,7 +204,7 @@ class WorkflowEditor:
             return
         try:
             workflow = load_workflow(path)
-        except (OSError, UnicodeError, ValueError) as exc:
+        except (OSError, ValueError) as exc:
             messagebox.showerror("Cannot open workflow", str(exc), parent=self.window)
             return
         managed_path = path if _is_managed_workflow(path) else None

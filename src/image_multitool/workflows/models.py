@@ -8,7 +8,7 @@ Workflow data model: task types, validation and tool resolution (no GUI).
 
 Written by: AJ Utz
 Written on: 11/18/2026
-Latest Update: 11/18/2026
+Latest Update: 11/30/2026
 """
 
 @dataclass(frozen=True)
@@ -110,6 +110,10 @@ TASK_TYPES = {
         F("include_subfolders", "Include subfolders", "bool", False),
         F("fast_mode", "Fast mode (skip disk checks and metadata)", "bool", False),
     )),
+    "organize_files": ("Organize files", (
+        F("folder", "Folder", "folder", required=True),
+        F("include_subfolders", "Include subfolders", "bool", False),
+    )),
 }
 #Used to associate a task type with a common name
 TASK_HANDLERS = {
@@ -124,6 +128,7 @@ TASK_HANDLERS = {
     "download_excel": ("image_multitool.tools.excel.web_downloading", "download_from_excel"),
     "folder_compare": ("image_multitool.tools.folders.folder_compare", "run_folder_compare_gui"),
     "backup_files": ("image_multitool.tools.files.create_backup", "create_backup"),
+    "organize_files": ("image_multitool.tools.folders.file_organization", "organize_files"),
 }
 
 

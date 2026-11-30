@@ -21,9 +21,9 @@ Thought about making a GUI for it but I think the command line is fine for now. 
 I coded a basic GUI but it was a pain to get it to work with the progress bars and the output. I will save it for a future update when I have more time to work on it.
 Removed the GUI from this file and created a seperate GUI and EXE file.
 
-Last Update: 11/10/2026
-Written on: 12/3/2025
 Written by: AJ Utz
+Written on: 12/3/2025
+Last Update: 11/30/2026
 """
 
 
@@ -46,9 +46,10 @@ def main_menu():
         print("│ 9. Excel Image Downloader            │")
         print("│ 10. Folder Comparison Tool           │")
         print("│ 11. Backup Tool                      │")
+        print("│ 12. File Organization                │")
         print("└──────────────────────────────────────┘")
 
-        choice = input("Select an option (0-11): ").strip()
+        choice = input("Select an option (0-12): ").strip()
 
         """If you are running the CLI make sure you have all requirements, and files in one folder."""
         if choice == "0":
@@ -138,6 +139,12 @@ def main_menu():
 
             create_backup.backup_selected_files()
             input(RETURN_PROMPT)
+
+        elif choice == "12":
+            from image_multitool.tools.folders import file_organization
+
+            file_organization.run_file_organization()
+            input(RETURN_PROMPT)
             
         else:
-            print("Invalid choice — please enter 0-11.")
+            print("Invalid choice — please enter 0-12.")

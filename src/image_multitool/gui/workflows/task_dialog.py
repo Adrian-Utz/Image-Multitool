@@ -39,6 +39,8 @@ def _parse_value(field, value):
 class TaskDialog:
     def __init__(self, parent, task=None):
         self.window = tk.Toplevel(parent)
+        background = ttk.Style(self.window).lookup("TFrame", "background")
+        self.window.configure(background=background)
         self.window.title("Edit task" if task else "Add task")
         self.window.transient(parent)
         self.window.geometry("650x650")
@@ -57,7 +59,7 @@ class TaskDialog:
 
         container = ttk.Frame(self.window)
         container.pack(fill="both", expand=True, padx=10)
-        self.canvas = tk.Canvas(container, highlightthickness=0)
+        self.canvas = tk.Canvas(container, background=background, highlightthickness=0)
         scrollbar = ttk.Scrollbar(container, orient="vertical", command=self.canvas.yview)
         self.canvas.configure(yscrollcommand=scrollbar.set)
         scrollbar.pack(side="right", fill="y")

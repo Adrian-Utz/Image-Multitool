@@ -33,4 +33,5 @@ TOOLS = (
     ToolInfo("Excel image downloader", _P + "excel.web_downloading", "Requires: An Excel file with image URLs and column names."),
     ToolInfo("Folder compare", _P + "folders.folder_compare", "Requires: Two folders to compare."),
     ToolInfo("Backup files", _P + "files.create_backup", "Requires: One or more files/folders to back up and a destination folder."),
+    ToolInfo("Organize files", _P + "folders.file_organization", "Requires: A folder whose files will be moved into category and extension folders."),
 )
